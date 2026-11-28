@@ -19,11 +19,12 @@ Program Belajar Islam Dasar mencakup 6 modul/mata pelajaran utama:
 
 ## 🛠️ Teknologi & Stack
 
-- **Framework**: [Astro 7.2.0](https://astro.build/) (Static Site Generation / SSG)
-- **Runtime**: Node.js `>=22.12.0`
+- **Framework**: [Astro 7.4.13](https://astro.build/) (Static Site Generation / SSG)
+- **Runtime**: Node.js `26.13.1` LTS dengan npm `12.2.3`
+- **Pemeriksaan tipe**: TypeScript `6.0.3` dan `@astrojs/check` `0.9.12`
 - **Styling**: Vanilla CSS (CSS Custom Properties / Tokens System)
 - **Content System**: Astro Content Collections dengan skema Zod
-- **SEO & Metadata**: Integrated OpenGraph, Sitemap XML, JSON-LD Schema.org
+- **SEO & Metadata**: OpenGraph, JSON-LD Schema.org, dan Sitemap XML melalui `@astrojs/sitemap` `3.7.6`
 - **Hosting & CI/CD**: Netlify Production Deployment
 
 ---
@@ -31,20 +32,25 @@ Program Belajar Islam Dasar mencakup 6 modul/mata pelajaran utama:
 ## 🔗 Tautan Eksternal & Portal Resmi
 
 - **Portal Belajar / Login Akun**: [https://my.tslbelajarislam.id/account/login](https://my.tslbelajarislam.id/account/login)
-- **Portal Pendaftaran Official**: [https://my.tsl.my.id/daftar/BID226](https://my.tsl.my.id/daftar/BID226)
+- **Portal Pendaftaran Resmi**: [BID127](https://my.tsl.my.id/daftar/BID127)
 - **Website Production**: [https://tslbelajarislam.id](https://tslbelajarislam.id)
 
 ---
 
 ## 🚀 Pengembangan & Cara Menjalankan
 
-### 1. Prasyarat System
-- Node.js versi `22.12.0` atau yang lebih baru.
-- `npm` versi `10.x` ke atas.
+### 1. Prasyarat Sistem
+
+Gunakan Node.js `26.13.1` dan npm `12.2.3` agar sesuai dengan lingkungan build Netlify. Jika menggunakan `nvm`, jalankan perintah berikut dari direktori proyek.
+
+```bash
+nvm install
+npm install --global npm@12.2.3
+```
 
 ### 2. Instalasi Dependensi
 ```bash
-npm install
+npm ci
 ```
 
 ### 3. Menjalankan Server Lokal (Dev)
@@ -55,6 +61,7 @@ Akses di browser pada: `http://localhost:4321`
 
 ### 4. Build Production
 ```bash
+npm run check
 npm run build
 ```
 Hasil kompilasi statis akan dihasilkan pada direktori `./dist`.
@@ -97,7 +104,7 @@ npm run preview
 ### Version 1.0.0 (2026-08-08) — Initial Official Release
 - **Kurikulum**: Implementasi 6 modul utama BID (Aqidah, Manhaj, Fiqih & Ushul Fiqih, Qawaid Fiqhiyyah, Hadits & Musthalah Hadits, Bahasa Arab Nahwu & Shorof).
 - **Branding**: Integrasi logo resmi Belajar Islam Dasar (BID) dan favicon PNG pada seluruh shell website.
-- **Portals**: Pembaharuan URL Portal Belajar (`https://my.tslbelajarislam.id/account/login`) dan Portal Pendaftaran (`https://my.tsl.my.id/daftar/BID226`).
+- **Portals**: Pembaharuan URL Portal Belajar dan Portal Pendaftaran.
 - **Pembersihan**: Penghapusan rute halaman informasi dan pembaruan struktur navigasi.
 - **Production Readiness**: Audit WCAG 2.2 AA accessibility, Core Web Vitals performance optimization, dan penyesuaian `netlify.toml` untuk Astro 7.2.0 (Node 22.12.0).
 

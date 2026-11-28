@@ -1,17 +1,21 @@
+---
+import { registrationUrl } from '@/config/registration';
+---
+
 <header class="site-header">
   <div class="container nav-simple">
     <a href="/" class="brand" aria-label="Tarbiyah Sunnah Learning — Halaman utama">
       <img src="/logo/logo-bid.png" alt="" width="40" height="40" />
       <span>Tarbiyah Sunnah <strong>Learning</strong></span>
     </a>
-    <a href="https://my.tsl.my.id/daftar/BID226" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Daftar</a>
+    <a href={registrationUrl} class="btn btn-primary" target="_blank" rel="noopener noreferrer">Daftar</a>
   </div>
 </header>
 
 <style>
   .site-header { background: var(--color-background); border-bottom: var(--rule-hair) solid var(--color-border); }
-  .nav-simple { align-items: center; display: flex; justify-content: space-between; min-height: 4.75rem; }
-  .brand { align-items: center; color: var(--color-primary); display: flex; font-family: var(--font-serif); font-size: var(--font-size-md); font-weight: 500; gap: var(--space-2); line-height: 1; text-decoration: none; white-space: nowrap; }
-  .brand img { height: 2.5rem; width: 2.5rem; }
+  .nav-simple { align-items: center; display: flex; gap: var(--space-3); justify-content: space-between; min-height: 4.75rem; }
+  .brand { align-items: center; color: var(--color-primary); display: flex; font-family: var(--font-serif); font-size: var(--font-size-md); font-weight: 500; gap: var(--space-2); line-height: 1.2; text-decoration: none; }
+  .brand img { flex: none; height: 2.5rem; width: 2.5rem; }
   .brand strong { color: var(--color-accent); font-weight: 600; }
 </style>
